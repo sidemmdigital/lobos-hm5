@@ -1,0 +1,19 @@
+{
+  "name": "Lobos HM5 - Control de Asistencia",
+  "short_name": "Lobos HM5",
+  "description": "Aplicación móvil de control de asistencia para Lobos HM5.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F7",
+  "theme_color": "#B51F27",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./assets/logo-lobos.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

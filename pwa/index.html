@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#B51F27">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lobos HM5">
+
+  <title>Lobos HM5 | Control de Asistencia</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/logo-lobos.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <div id="splash" class="splash">
+    <div class="splash-mark">
+      <img src="./assets/logo-lobos.svg" alt="Lobos HM5">
+    </div>
+
+    <div class="splash-copy">
+      <h1>LOBOS HM5</h1>
+      <div class="gold-rule"></div>
+      <p>Control de Asistencia</p>
+      <small>SIDEMM</small>
+    </div>
+
+    <div class="loader" aria-label="Cargando"></div>
+  </div>
+
+  <div id="app" class="app-shell app-hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="./assets/logo-lobos.svg" alt="Lobos HM5" class="brand-logo">
+          <div>
+            <div class="brand-title">LOBOS HM5</div>
+            <div class="brand-subtitle">Control de Asistencia</div>
+          </div>
+        </div>
+
+        <div class="institutional-mark">
+          <span class="institutional-dot"></span>
+          SIDEMM
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section id="screenHome" class="screen active">
+        <div class="hero-card">
+          <div class="hero-ribbon"></div>
+          <div class="hero-eyebrow">CAMPAMENTO DE VERANO</div>
+          <h2>Acceso rápido y seguro</h2>
+          <p>Consulta participantes, registra entradas y salidas y mantén el control desde una interfaz optimizada para móvil.</p>
+        </div>
+
+        <div class="session-card">
+          <div class="session-avatar">👤</div>
+          <div class="session-copy">
+            <strong id="sessionName">Sesión no iniciada</strong>
+            <span id="sessionRole">Conectaremos el acceso autorizado en la siguiente fase.</span>
+          </div>
+          <div class="session-dot" aria-label="Sesión inactiva"></div>
+        </div>
+
+        <button id="scanPrimary" class="scan-card" type="button">
+          <div class="scan-icon">📷</div>
+          <div class="scan-copy">
+            <span>ESCANEAR CREDENCIAL</span>
+            <small>Abrir cámara QR</small>
+          </div>
+          <div class="scan-arrow">›</div>
+        </button>
+
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">HOY</span>
+            <h3>Resumen de asistencia</h3>
+          </div>
+          <span class="live-pill">● En vivo</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card stat-gold">
+            <span class="stat-label">INSCRITOS</span>
+            <strong id="statInscritos">—</strong>
+            <small>Participantes</small>
+          </article>
+
+          <article class="stat-card stat-red">
+            <span class="stat-label">DENTRO</span>
+            <strong id="statDentro">—</strong>
+            <small>Presentes</small>
+          </article>
+
+          <article class="stat-card stat-graphite">
+            <span class="stat-label">FUERA</span>
+            <strong id="statFuera">—</strong>
+            <small>No presentes</small>
+          </article>
+
+          <article class="stat-card stat-gold">
+            <span class="stat-label">ASISTIERON</span>
+            <strong id="statAsistieron">—</strong>
+            <small>Únicos hoy</small>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">ACTIVIDAD</span>
+            <h3>Último movimiento</h3>
+          </div>
+        </div>
+
+        <article class="activity-card">
+          <div class="activity-empty">
+            <div class="activity-icon">↔</div>
+            <strong>Sin datos sincronizados</strong>
+            <span>En una versión posterior conectaremos esta tarjeta al backend actual de Apps Script.</span>
+          </div>
+        </article>
+
+        <div class="institutional-footer-card">
+          <img src="./assets/sidemm-logo.png" alt="SIDEMM" class="sidemm-footer-logo">
+          <div>
+            <strong>Identidad institucional SIDEMM</strong>
+            <span>Paleta y componentes alineados con la imagen del sindicato.</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="screenScanner" class="screen">
+        <div class="module-card centered">
+          <div class="module-icon">📷</div>
+          <span class="section-kicker">MÓDULO PREPARADO</span>
+          <h2>Escáner QR</h2>
+          <p>Esta pantalla ya está reservada para la cámara integrada de la PWA. En la siguiente fase activaremos la lectura continua.</p>
+          <button class="secondary-action" data-go="screenHome" type="button">Volver al inicio</button>
+        </div>
+      </section>
+
+      <section id="screenParticipant" class="screen">
+        <div class="module-card centered">
+          <div class="module-icon">👦</div>
+          <span class="section-kicker">MÓDULO PREPARADO</span>
+          <h2>Participante</h2>
+          <p>Aquí mostraremos fotografía, tutor, estado de pago, estado de asistencia y botones de entrada/salida.</p>
+          <button class="secondary-action" data-go="screenHome" type="button">Volver al inicio</button>
+        </div>
+      </section>
+
+      <section id="screenSettings" class="screen">
+        <div class="module-card">
+          <span class="section-kicker">CONFIGURACIÓN</span>
+          <h2>Lobos HM5 App</h2>
+
+          <div class="settings-list">
+            <div class="settings-row">
+              <span>Versión</span>
+              <strong>1.2.0</strong>
+            </div>
+            <div class="settings-row">
+              <span>Identidad</span>
+              <strong>SIDEMM Design System</strong>
+            </div>
+            <div class="settings-row">
+              <span>Modo</span>
+              <strong>PWA</strong>
+            </div>
+          </div>
+
+          <button id="installSettings" class="primary-action" type="button">
+            📲 Instalar aplicación
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" data-go="screenHome" type="button">
+        <span>🏠</span><small>Inicio</small>
+      </button>
+      <button class="nav-item" data-go="screenScanner" type="button">
+        <span>📷</span><small>Escanear</small>
+      </button>
+      <button class="nav-item" data-go="screenParticipant" type="button">
+        <span>👦</span><small>Participante</small>
+      </button>
+      <button class="nav-item" data-go="screenSettings" type="button">
+        <span>⚙️</span><small>Ajustes</small>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
