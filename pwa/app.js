@@ -1,1 +1,0 @@
-document.getElementById('btnEscanear').onclick=()=>alert('Próximamente activaremos la cámara QR.');
